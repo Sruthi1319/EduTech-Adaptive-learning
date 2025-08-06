@@ -1,0 +1,103 @@
+✅ 1. Project Architecture Overview
+Frontend (User Interface):
+
+Streamlit
+
+Learner Dashboard
+
+Personalized Course Viewer
+
+Adaptive Quiz and Feedback Interface
+
+Backend API:
+
+FastAPI
+
+Learner activity tracking
+
+Performance data processing
+
+Recommendation engine
+
+Adaptive content delivery API
+
+Feedback submission and NLP analysis
+
+AI & ML Engine:
+
+Hugging Face Transformers for NLP
+
+Custom ML models for learner profiling and assessment prediction
+
+LLMs (OpenAI / Hugging Face) for personalized learning paths and dynamic feedback
+
+Database:
+
+PostgreSQL / MongoDB for learner data
+
+Redis (optional) for real-time personalization caching
+
+🧠 2. Key Functional Modules
+🔹 A. User Activity & Profile Tracking
+Data: Log time on content, quiz results, preferences
+
+API: POST /track_activity, GET /learner_profile
+
+🔹 B. Adaptive Content Delivery
+Uses user profile + LLM to personalize modules
+
+API: GET /recommend_content
+
+🔹 C. Personalized Learning Path Generator
+Prompt-based generation via Hugging Face/OpenAI LLMs
+
+Learner profile → generated pathway
+
+API: GET /learning_path
+
+🔹 D. Adaptive Assessment Engine
+Dynamic quizzes based on mastery and prior performance
+
+API: GET /generate_quiz, POST /submit_quiz
+
+🔹 E. AI-Generated Feedback
+NLP model analyzes written feedback or engagement text
+
+Generates motivational + constructive insights
+
+API: POST /analyze_feedback
+
+
+adaptive-edtech/
+│
+├── backend/
+│   ├── main.py               # FastAPI entrypoint
+│   ├── routers/
+│   │   ├── learner.py        # Track activity, profile
+│   │   ├── content.py        # Content recommendations
+│   │   ├── quiz.py           # Adaptive quizzes
+│   │   └── feedback.py       # NLP-based feedback analysis
+│   ├── models/
+│   │   └── user_model.py
+│   ├── services/
+│   │   ├── personalization.py
+│   │   ├── nlp_analysis.py
+│   │   └── quiz_engine.py
+│   └── utils/
+│       └── prompt_templates.py
+│
+├── frontend/
+│   ├── app.py                # Streamlit UI
+│   ├── pages/
+│   │   ├── dashboard.py
+│   │   ├── content.py
+│   │   ├── quiz.py
+│   │   └── feedback.py
+│
+├── models/
+│   ├── learner_segmenter.pkl
+│   └── performance_predictor.pkl
+│
+├── requirements.txt
+└── README.md
+create the entire project code file by file

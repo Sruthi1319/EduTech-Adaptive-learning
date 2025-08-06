@@ -1,0 +1,164 @@
+Run the FastAPI Backend
+Go to the backend/ directory:
+cd backend
+
+Run the FastAPI server using uvicorn:
+uvicorn main:app --reload
+
+You should see output like:
+INFO:     Uvicorn running on http://127.0.0.1:8000
+
+🌐 4. Run the Streamlit Frontend
+Open a new terminal tab or window, then:
+
+Navigate to the frontend/ folder:
+cd frontend
+
+Run the Streamlit app:
+streamlit run app.py
+
+This will open a browser window at:
+http://localhost:8501
+
+There, you'll see the adaptive learning dashboard with:
+Dashboard (profile view)
+Content recommendations
+Adaptive quiz generator
+Feedback NLP analyzer
+
+Notes
+Ensure the FastAPI server is running before interacting with the Streamlit frontend.
+If your API runs on a different host or port, update the API URLs in app.py.
+
+
+Great! Let’s walk through exactly how to use the Streamlit frontend for your AI-driven Adaptive EdTech platform. I’ll explain each section—how to provide inputs, how to interact with buttons, and what to expect in the response.
+
+🎬 Step-by-Step Guide to Using the Streamlit App
+✅ First, make sure:
+You’ve run:
+uvicorn main:app --reload (in backend/)
+streamlit run app.py (in frontend/)
+Both are running properly
+
+🧭 Streamlit Sidebar: Navigation Menu
+Go to:
+[Dashboard, Content, Quiz, Feedback]
+Click the dropdown and select a section. Here’s what each does:
+
+🟩 1. Dashboard
+Purpose: View learner profile information
+
+Input:
+User ID (text input box)
+
+Example: learner123
+
+Button:
+Fetch Profile
+
+Output:
+Displays dummy profile like:
+
+{
+  "user_id": "learner123",
+  "profile": "Sample learner profile"
+}
+
+🟦 2. Content Recommendation
+Purpose: Get AI-suggested learning modules based on profile
+
+Input:
+User ID (text input box)
+
+Example: learner123
+
+Button:
+Recommend
+
+Output:
+Displays recommended content like:
+
+{
+  "user_id": "learner123",
+  "recommended": ["Intro to AI", "Python Basics"]
+}
+
+🟨 3. Adaptive Quiz
+Purpose: Generate a personalized quiz based on topic
+
+Input:
+User ID (text input box)
+
+Example: learner123
+
+Topic (text input box)
+
+Example: Python
+
+Button:
+Generate Quiz
+
+Output:
+You’ll get a list of questions:
+
+{
+  "user_id": "learner123",
+  "topic": "Python",
+  "questions": [
+    {
+      "q": "What is AI?",
+      "options": ["Math", "Science", "AI", "Biology"],
+      "answer": "AI"
+    },
+    ...
+  ]
+}
+
+Note: You can enhance this later to allow answering questions within Streamlit.
+
+🟥 4. Feedback Analysis
+Purpose: Analyze learner-written feedback using NLP
+
+Input:
+User ID (text input box)
+
+Example: learner123
+
+Feedback Text (multi-line input box)
+
+Example: I really enjoyed learning about machine learning!
+
+Button:
+Analyze
+
+Output:
+Displays the sentiment result:
+
+{
+  "feedback": "I really enjoyed learning about machine learning!",
+  "analysis": [
+    {
+      "label": "POSITIVE",
+      "score": 0.999
+    }
+  ]
+}
+
+
+🧠 Quick Tips
+Use copy-paste for long inputs (like feedback).
+You can test with any user_id (currently, no login required).
+All outputs are live API calls to your FastAPI backend.
+
+💡 Optional Improvements (for later)
+Add radio buttons or checkboxes for quiz answers
+Add state-saving for tracking progress
+Store feedback and results in a database
+Let learners log in or register
+
+Would you like me to now:
+Add interactivity for quiz answers in Streamlit?
+Store learner data in a real database?
+Log all feedback and show feedback history?
+
+
